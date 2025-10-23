@@ -1,5 +1,6 @@
-import { useRef, useEffect, KeyboardEvent } from 'react';
-import { Segment } from '../utils/variableParser';
+import { useRef, useEffect } from 'react';
+import type { KeyboardEvent } from 'react';
+import type { Segment } from '../utils/variableParser';
 
 interface InlineEditorProps {
   segments: Segment[];

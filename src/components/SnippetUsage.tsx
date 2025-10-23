@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Snippet } from '../types';
+import type { Snippet } from '../types';
 import { parseSegments, replaceVariables } from '../utils/variableParser';
 import { InlineEditor } from './InlineEditor';
 import { Copy, Check } from 'lucide-react';

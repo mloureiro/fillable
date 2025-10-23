@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { Snippet } from '../types';
+import type { Snippet } from '../types';
 import { exportSnippets, importSnippets } from '../utils/storage';
 import { Download, Upload } from 'lucide-react';
 

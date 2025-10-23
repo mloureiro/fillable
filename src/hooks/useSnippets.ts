@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Snippet } from '../types';
+import type { Snippet } from '../types';
 import { loadSnippets, saveSnippets } from '../utils/storage';
 import { parseVariables } from '../utils/variableParser';
 

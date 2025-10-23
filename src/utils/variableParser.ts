@@ -1,4 +1,4 @@
-import { Variable } from '../types';
+import type { Variable } from '../types';
 
 /**
  * Parses variables from a template string.

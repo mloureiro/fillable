@@ -1,4 +1,4 @@
-import { Snippet } from '../types';
+import type { Snippet } from '../types';
 import { FileText, Plus, Edit2, Trash2 } from 'lucide-react';
 
 interface SnippetListProps {

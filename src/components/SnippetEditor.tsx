@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Snippet } from '../types';
+import type { Snippet } from '../types';
 import { X } from 'lucide-react';
 
 interface SnippetEditorProps {

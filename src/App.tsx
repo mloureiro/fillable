@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Snippet } from './types';
+import type { Snippet } from './types';
 import { useSnippets } from './hooks/useSnippets';
 import { SnippetList } from './components/SnippetList';
 import { SnippetUsage } from './components/SnippetUsage';
