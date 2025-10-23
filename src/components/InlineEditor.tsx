@@ -1,0 +1,79 @@
+import { useRef, useEffect, KeyboardEvent } from 'react';
+import { Segment } from '../utils/variableParser';
+
+interface InlineEditorProps {
+  segments: Segment[];
+  values: Record<string, string>;
+  onChange: (name: string, value: string) => void;
+}
+
+export function InlineEditor({ segments, values, onChange }: InlineEditorProps) {
+  const inputRefs = useRef<(HTMLInputElement | HTMLTextAreaElement)[]>([]);
+
+  // Collect all input/textarea refs in order
+  useEffect(() => {
+    inputRefs.current = inputRefs.current.slice(0, segments.filter(s => s.type === 'variable').length);
+  }, [segments]);
+
+  const handleKeyDown = (e: KeyboardEvent, currentIndex: number) => {
+    if (e.key === 'Tab') {
+      e.preventDefault();
+
+      const totalInputs = inputRefs.current.length;
+      if (totalInputs === 0) return;
+
+      if (e.shiftKey) {
+        // Shift+Tab: previous input
+        const prevIndex = (currentIndex - 1 + totalInputs) % totalInputs;
+        inputRefs.current[prevIndex]?.focus();
+      } else {
+        // Tab: next input
+        const nextIndex = (currentIndex + 1) % totalInputs;
+        inputRefs.current[nextIndex]?.focus();
+      }
+    }
+  };
+
+  let varIndex = 0;
+
+  return (
+    <div className="inline-editor font-mono text-base leading-relaxed whitespace-pre-wrap break-words p-6 bg-white rounded-lg border border-gray-200">
+      {segments.map((segment, segmentIndex) => {
+        if (segment.type === 'text') {
+          return <span key={segmentIndex} className="text-gray-800">{segment.content}</span>;
+        } else {
+          const { variable } = segment;
+          const currentVarIndex = varIndex++;
+
+          if (variable.type === 'long') {
+            return (
+              <textarea
+                key={segmentIndex}
+                ref={el => { if (el) inputRefs.current[currentVarIndex] = el; }}
+                value={values[variable.name] || ''}
+                onChange={e => onChange(variable.name, e.target.value)}
+                onKeyDown={e => handleKeyDown(e, currentVarIndex)}
+                placeholder={variable.name}
+                rows={3}
+                className="block w-full my-1 px-3 py-2 bg-blue-50 border border-blue-200 rounded text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:bg-blue-100 transition-colors resize-none"
+              />
+            );
+          } else {
+            return (
+              <input
+                key={segmentIndex}
+                ref={el => { if (el) inputRefs.current[currentVarIndex] = el; }}
+                type="text"
+                value={values[variable.name] || ''}
+                onChange={e => onChange(variable.name, e.target.value)}
+                onKeyDown={e => handleKeyDown(e, currentVarIndex)}
+                placeholder={variable.name}
+                className="inline-block mx-1 px-2 py-1 bg-blue-50 border border-blue-200 rounded text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:bg-blue-100 transition-colors min-w-[120px]"
+              />
+            );
+          }
+        }
+      })}
+    </div>
+  );
+}
