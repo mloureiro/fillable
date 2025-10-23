@@ -172,6 +172,33 @@ export function SnippetEditor({ snippet, onSave, onClose }: SnippetEditorProps) 
             {templateError && (
               <p className="mt-1 text-sm text-red-600">{templateError}</p>
             )}
+            {/* Variable preview with syntax highlighting */}
+            {template && (
+              <div className="mt-2 p-3 bg-gray-50 rounded border border-gray-200">
+                <p className="text-xs text-gray-600 mb-1 font-medium">Preview with variables highlighted:</p>
+                <div className="font-mono text-xs whitespace-pre-wrap break-words">
+                  {template.split(/(\{\{(?:(?:short|long)::)?[^}]+\}\})/).map((part, i) => {
+                    if (part.match(/\{\{(?:(?:short|long)::)?[^}]+\}\}/)) {
+                      // This is a variable - highlight it
+                      const isIncomplete = part.includes('<') && part.includes('>');
+                      return (
+                        <span
+                          key={i}
+                          className={`${
+                            isIncomplete
+                              ? 'bg-red-100 text-red-700 border border-red-300'
+                              : 'bg-blue-100 text-blue-700 border border-blue-300'
+                          } px-1 rounded`}
+                        >
+                          {part}
+                        </span>
+                      );
+                    }
+                    return <span key={i}>{part}</span>;
+                  })}
+                </div>
+              </div>
+            )}
             <p className="mt-2 text-xs text-gray-500">
               Use <code className="px-1 py-0.5 bg-gray-100 rounded">{'{{name}}'}</code> for short variables,
               <code className="px-1 py-0.5 bg-gray-100 rounded ml-1">{'{{long::name}}'}</code> for long ones.

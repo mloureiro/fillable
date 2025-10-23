@@ -33,6 +33,7 @@ export function parseVariables(template: string): Variable[] {
 
 /**
  * Replaces variables in a template with provided values.
+ * Empty values are replaced with empty string.
  */
 export function replaceVariables(
   template: string,
@@ -41,6 +42,25 @@ export function replaceVariables(
   return template.replace(
     /\{\{(?:(?:short|long)::)?([^}]+)\}\}/g,
     (_, name) => values[name.trim()] || ''
+  );
+}
+
+/**
+ * Replaces variables for preview display.
+ * Empty values show the raw variable syntax.
+ */
+export function replaceVariablesForPreview(
+  template: string,
+  values: Record<string, string>
+): string {
+  return template.replace(
+    /(\{\{(?:(?:short|long)::)?([^}]+)\}\})/g,
+    (match, fullMatch, name) => {
+      const trimmedName = name.trim();
+      const value = values[trimmedName];
+      // If empty or undefined, show the raw variable syntax
+      return value ? value : fullMatch;
+    }
   );
 }
 

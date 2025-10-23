@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import type { Snippet } from '../types';
-import { parseSegments, replaceVariables } from '../utils/variableParser';
+import { parseSegments, replaceVariables, replaceVariablesForPreview } from '../utils/variableParser';
 import { InlineEditor } from './InlineEditor';
 import { Copy, Check } from 'lucide-react';
 
@@ -34,7 +34,7 @@ export function SnippetUsage({ snippet }: SnippetUsageProps) {
   };
 
   const segments = parseSegments(snippet.template, snippet.variables);
-  const preview = replaceVariables(snippet.template, values);
+  const preview = replaceVariablesForPreview(snippet.template, values);
 
   return (
     <div className="flex-1 flex flex-col h-full overflow-hidden">
@@ -73,7 +73,17 @@ export function SnippetUsage({ snippet }: SnippetUsageProps) {
         <div>
           <h3 className="text-sm font-medium text-gray-700 mb-3">Preview</h3>
           <div className="font-mono text-sm leading-relaxed whitespace-pre-wrap break-words p-6 bg-gray-100 rounded-lg border border-gray-200 text-gray-800">
-            {preview}
+            {preview.split(/(\{\{(?:(?:short|long)::)?[^}]+\}\})/).map((part, i) => {
+              if (part.match(/\{\{(?:(?:short|long)::)?[^}]+\}\}/)) {
+                // This is an unfilled variable - highlight it
+                return (
+                  <span key={i} className="bg-yellow-100 text-yellow-800 px-1 rounded border border-yellow-300">
+                    {part}
+                  </span>
+                );
+              }
+              return <span key={i}>{part}</span>;
+            })}
           </div>
         </div>
       </div>
