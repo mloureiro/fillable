@@ -81,8 +81,8 @@ export function SnippetUsage({ snippet }: SnippetUsageProps) {
 
   return (
     <div className="flex-1 flex flex-col h-full overflow-hidden">
-      <div className="border-b border-gray-200 bg-white px-4 md:px-6 py-3 md:py-4">
-        <h2 className="text-xl md:text-2xl font-semibold text-gray-900">{snippet.name}</h2>
+      <div className="border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 md:px-6 py-3 md:py-4">
+        <h2 className="text-xl md:text-2xl font-semibold text-gray-900 dark:text-gray-100">{snippet.name}</h2>
       </div>
 
       <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-4 md:space-y-6">
@@ -108,27 +108,27 @@ export function SnippetUsage({ snippet }: SnippetUsageProps) {
 
         {/* Inline Editor */}
         <div>
-          <h3 className="text-sm font-medium text-gray-700 mb-3">Fill Variables</h3>
+          <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Fill Variables</h3>
           <InlineEditor segments={segments} values={values} onChange={handleChange} />
         </div>
 
         {/* Preview */}
         <div>
-          <h3 className="text-sm font-medium text-gray-700 mb-2 md:mb-3">Preview</h3>
-          <div className="font-mono text-xs md:text-sm leading-relaxed whitespace-pre-wrap break-words p-4 md:p-6 bg-gray-100 rounded-lg border border-gray-200 text-gray-800">
+          <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 md:mb-3">Preview</h3>
+          <div className="font-mono text-xs md:text-sm leading-relaxed whitespace-pre-wrap break-words p-4 md:p-6 bg-gray-100 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200">
             {previewSegments.map((segment, i) => {
               if (segment.isVariable) {
                 if (segment.filled) {
                   // Filled variable - highlight in green
                   return (
-                    <span key={i} className="bg-green-100 text-green-800 px-1 rounded border border-green-300">
+                    <span key={i} className="bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300 px-1 rounded border border-green-300 dark:border-green-700">
                       {segment.text}
                     </span>
                   );
                 } else {
                   // Unfilled variable - highlight in yellow
                   return (
-                    <span key={i} className="bg-yellow-100 text-yellow-800 px-1 rounded border border-yellow-300">
+                    <span key={i} className="bg-yellow-100 dark:bg-yellow-900/40 text-yellow-800 dark:text-yellow-300 px-1 rounded border border-yellow-300 dark:border-yellow-700">
                       {segment.text}
                     </span>
                   );

@@ -99,15 +99,15 @@ export function SnippetEditor({ snippet, onSave, onClose }: SnippetEditorProps) 
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-3 md:p-4 z-50">
-      <div className="bg-white rounded-lg shadow-xl max-w-3xl w-full max-h-screen md:max-h-[90vh] flex flex-col">
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-3xl w-full max-h-screen md:max-h-[90vh] flex flex-col">
         {/* Header */}
-        <div className="flex items-center justify-between p-4 md:p-6 border-b border-gray-200">
-          <h2 className="text-lg md:text-xl font-semibold text-gray-900">
+        <div className="flex items-center justify-between p-4 md:p-6 border-b border-gray-200 dark:border-gray-700">
+          <h2 className="text-lg md:text-xl font-semibold text-gray-900 dark:text-gray-100">
             {snippet ? 'Edit Snippet' : 'New Snippet'}
           </h2>
           <button
             onClick={onClose}
-            className="p-1 text-gray-400 hover:text-gray-600 transition-colors"
+            className="p-1 text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
           >
             <X size={24} />
           </button>
@@ -116,7 +116,7 @@ export function SnippetEditor({ snippet, onSave, onClose }: SnippetEditorProps) 
         {/* Form */}
         <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-4 md:p-6 space-y-4 md:space-y-6">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
               Snippet Name
             </label>
             <input
@@ -130,32 +130,32 @@ export function SnippetEditor({ snippet, onSave, onClose }: SnippetEditorProps) 
               }}
               placeholder="e.g., Email Template"
               required
-              className={`w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent ${
-                nameError ? 'border-red-500' : 'border-gray-300'
+              className={`w-full px-3 py-2 border rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent ${
+                nameError ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
               }`}
             />
             {nameError && (
-              <p className="mt-1 text-sm text-red-600">Snippet name is required</p>
+              <p className="mt-1 text-sm text-red-600 dark:text-red-400">Snippet name is required</p>
             )}
           </div>
 
           <div>
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
-              <label className="block text-sm font-medium text-gray-700">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
                 Template
               </label>
               <div className="flex gap-2">
                 <button
                   type="button"
                   onClick={() => insertVariable('short')}
-                  className="text-xs px-3 py-1.5 bg-gray-100 text-gray-700 rounded hover:bg-gray-200 transition-colors flex-1 sm:flex-none"
+                  className="text-xs px-3 py-1.5 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors flex-1 sm:flex-none"
                 >
                   + Short Variable
                 </button>
                 <button
                   type="button"
                   onClick={() => insertVariable('long')}
-                  className="text-xs px-3 py-1.5 bg-gray-100 text-gray-700 rounded hover:bg-gray-200 transition-colors flex-1 sm:flex-none"
+                  className="text-xs px-3 py-1.5 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors flex-1 sm:flex-none"
                 >
                   + Long Variable
                 </button>
@@ -208,33 +208,33 @@ export function SnippetEditor({ snippet, onSave, onClose }: SnippetEditorProps) 
                 placeholder="Hello {{name}},&#10;&#10;{{long::message}}&#10;&#10;Best regards"
                 required
                 rows={12}
-                className={`relative w-full px-3 py-2 border rounded-lg font-mono text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none bg-transparent ${
-                  templateError ? 'border-red-500' : 'border-gray-300'
+                className={`relative w-full px-3 py-2 border rounded-lg font-mono text-sm text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none bg-transparent ${
+                  templateError ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
                 }`}
                 style={{
                   lineHeight: '1.5',
-                  caretColor: 'black'
+                  caretColor: 'currentColor'
                 }}
               />
             </div>
             {templateError && (
-              <p className="mt-1 text-sm text-red-600">{templateError}</p>
+              <p className="mt-1 text-sm text-red-600 dark:text-red-400">{templateError}</p>
             )}
-            <p className="mt-2 text-xs text-gray-500">
-              Use <code className="px-1 py-0.5 bg-gray-100 rounded">{'{{name}}'}</code> for short variables,
-              <code className="px-1 py-0.5 bg-gray-100 rounded ml-1">{'{{long::name}}'}</code> for long ones.
+            <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
+              Use <code className="px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded">{'{{name}}'}</code> for short variables,
+              <code className="px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded ml-1">{'{{long::name}}'}</code> for long ones.
               <br />
-              <span className="text-gray-600 font-medium">Tip:</span> Using the same variable name multiple times will fill all instances with the same value.
+              <span className="text-gray-600 dark:text-gray-400 font-medium">Tip:</span> Using the same variable name multiple times will fill all instances with the same value.
             </p>
           </div>
         </form>
 
         {/* Footer */}
-        <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 sm:gap-3 p-4 md:p-6 border-t border-gray-200">
+        <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 sm:gap-3 p-4 md:p-6 border-t border-gray-200 dark:border-gray-700">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors w-full sm:w-auto"
+            className="px-4 py-2 text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors w-full sm:w-auto"
           >
             Cancel
           </button>
