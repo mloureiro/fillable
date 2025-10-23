@@ -5,12 +5,13 @@ import { SnippetList } from './components/SnippetList';
 import { SnippetUsage } from './components/SnippetUsage';
 import { SnippetEditor } from './components/SnippetEditor';
 import { ImportExport } from './components/ImportExport';
-import { FileText } from 'lucide-react';
+import { FileText, Menu } from 'lucide-react';
 
 function App() {
   const { snippets, createSnippet, updateSnippet, deleteSnippet, replaceAllSnippets } = useSnippets();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [editingSnippet, setEditingSnippet] = useState<Snippet | null | 'new'>(null);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const selectedSnippet = snippets.find(s => s.id === selectedId);
 
@@ -31,11 +32,24 @@ function App() {
     }
   };
 
+  const handleSelectSnippet = (id: string) => {
+    setSelectedId(id);
+    setIsMobileMenuOpen(false); // Close mobile menu when selecting a snippet
+  };
+
   return (
     <div className="h-screen flex flex-col bg-gray-50">
       {/* Top Bar */}
-      <div className="bg-white border-b border-gray-200 px-6 py-3 flex items-center justify-between">
+      <div className="bg-white border-b border-gray-200 px-3 md:px-6 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
+          {/* Mobile menu button */}
+          <button
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="md:hidden p-2 hover:bg-gray-100 rounded-lg transition-colors"
+            aria-label="Toggle menu"
+          >
+            <Menu size={24} className="text-gray-700" />
+          </button>
           <FileText size={24} className="text-primary-500" />
           <h1 className="text-lg font-semibold text-gray-900">Fillable</h1>
         </div>
@@ -47,10 +61,12 @@ function App() {
         <SnippetList
           snippets={snippets}
           selectedId={selectedId}
-          onSelect={setSelectedId}
+          onSelect={handleSelectSnippet}
           onEdit={setEditingSnippet}
           onDelete={handleDelete}
           onNew={() => setEditingSnippet('new')}
+          isMobileMenuOpen={isMobileMenuOpen}
+          onCloseMobileMenu={() => setIsMobileMenuOpen(false)}
         />
 
         {/* Main Panel */}
