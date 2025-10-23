@@ -30,6 +30,7 @@ Unlike traditional forms, variables appear **inline within your text** - just li
 ## Example Templates
 
 ### Email Template
+
 ```
 Hello {{name}},
 
@@ -42,6 +43,7 @@ Best regards,
 ```
 
 ### Meeting Notes
+
 ```
 Meeting: {{title}}
 Date: {{date}}
@@ -58,6 +60,7 @@ Action Items:
 ```
 
 ### Bug Report
+
 ```
 Title: {{title}}
 Priority: {{priority}}
@@ -83,12 +86,14 @@ Actual: {{actual}}
 ## Managing Snippets
 
 ### Edit a Snippet
+
 - Hover over a snippet in the sidebar
 - Click the **pencil icon**
 - Make your changes
 - Click "Save Changes"
 
 ### Delete a Snippet
+
 - Hover over a snippet in the sidebar
 - Click the **trash icon**
 - Confirm deletion
@@ -96,11 +101,13 @@ Actual: {{actual}}
 ## Import/Export
 
 ### Export Your Snippets
+
 - Click the **"Export"** button in the top-right
 - Saves all snippets to a JSON file
 - Use for backup or sharing
 
 ### Import Snippets
+
 - Click the **"Import"** button
 - Select a previously exported JSON file
 - Imports merge with existing snippets (doesn't replace)
@@ -108,11 +115,13 @@ Actual: {{actual}}
 ## Tips & Tricks
 
 ### Keyboard Navigation
+
 - **Tab**: Move to next variable
 - **Shift+Tab**: Move to previous variable
 - Navigate through your template without touching the mouse!
 
 ### Variable Types
+
 - Use **short** variables for:
   - Names, titles, emails
   - Dates, numbers, IDs
@@ -124,16 +133,19 @@ Actual: {{actual}}
   - Lists or paragraphs
 
 ### Organizing Snippets
+
 - Use clear, descriptive names
 - Group similar templates (e.g., "Email: Welcome", "Email: Follow-up")
 - Export regularly as backup
 
 ### Reusing Variables
+
 If you use the same variable name twice (e.g., `{{name}}` appears multiple times), you only need to fill it once - all instances will be replaced with the same value.
 
 ## Data Storage
 
 All snippets are stored in your **browser's LocalStorage**:
+
 - ✅ Persists across page refreshes
 - ✅ Private to your browser
 - ❌ Not synced across devices
@@ -142,14 +154,17 @@ All snippets are stored in your **browser's LocalStorage**:
 ## Troubleshooting
 
 ### Variables not showing up?
+
 - Check your syntax: `{{name}}` not `{name}` or `[name]`
 - Variable names should be simple: letters, numbers, underscores
 
 ### Tab not working?
+
 - Make sure focus is in one of the variable inputs
 - Tab navigation only works between variables, not in the editor
 
 ### Lost your snippets?
+
 - Check if you're in the same browser
 - LocalStorage is browser-specific
 - Restore from an exported backup if available

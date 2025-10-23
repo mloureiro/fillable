@@ -58,6 +58,7 @@ Best regards,
 ```
 
 When you use this snippet:
+
 - `name`, `topic`, and `sender` appear as inline inputs
 - `message` appears as a full-width textarea
 - Press Tab to move between variables
@@ -161,6 +162,7 @@ npm run preview
 ## 🎨 Design Philosophy
 
 **Option A: Minimal Modern**
+
 - Clean, lots of whitespace
 - Subtle shadows and borders
 - Light gray background (#f9fafb)
@@ -171,6 +173,7 @@ npm run preview
 ## 🐛 Known Issues
 
 None currently! This is v3 after learning from previous attempts:
+
 - v1: Traditional form layout (rejected - missed inline editing requirement)
 - v2: Inline editing but "Windows 3.11" UI + edit bug (rejected)
 - v3: Inline editing + modern UI + all bugs fixed ✅
