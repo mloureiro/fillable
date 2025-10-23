@@ -14,6 +14,7 @@ export function SnippetEditor({ snippet, onSave, onClose }: SnippetEditorProps) 
   const [nameError, setNameError] = useState(false);
   const [templateError, setTemplateError] = useState('');
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const highlightRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (snippet) {
@@ -57,6 +58,13 @@ export function SnippetEditor({ snippet, onSave, onClose }: SnippetEditorProps) 
     if (name.trim() && template.trim()) {
       onSave(name.trim(), template.trim());
       onClose();
+    }
+  };
+
+  const handleScroll = () => {
+    if (textareaRef.current && highlightRef.current) {
+      highlightRef.current.scrollTop = textareaRef.current.scrollTop;
+      highlightRef.current.scrollLeft = textareaRef.current.scrollLeft;
     }
   };
 
@@ -153,51 +161,64 @@ export function SnippetEditor({ snippet, onSave, onClose }: SnippetEditorProps) 
                 </button>
               </div>
             </div>
-            <textarea
-              ref={textareaRef}
-              value={template}
-              onChange={e => {
-                setTemplate(e.target.value);
-                if (templateError) {
-                  setTemplateError('');
-                }
-              }}
-              placeholder="Hello {{name}},&#10;&#10;{{long::message}}&#10;&#10;Best regards"
-              required
-              rows={12}
-              className={`w-full px-3 py-2 border rounded-lg font-mono text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none ${
-                templateError ? 'border-red-500' : 'border-gray-300'
-              }`}
-            />
+            {/* Textarea with syntax highlighting overlay */}
+            <div className="relative">
+              {/* Highlighted background layer */}
+              <div
+                ref={highlightRef}
+                className="absolute inset-0 px-3 py-2 font-mono text-sm whitespace-pre-wrap break-words overflow-hidden pointer-events-none rounded-lg"
+                style={{
+                  lineHeight: '1.5',
+                  wordWrap: 'break-word',
+                  color: 'transparent'
+                }}
+              >
+                {template.split(/(\{\{(?:(?:short|long)::)?[^}]+\}\})/).map((part, i) => {
+                  if (part.match(/\{\{(?:(?:short|long)::)?[^}]+\}\}/)) {
+                    const isIncomplete = part.includes('<') && part.includes('>');
+                    return (
+                      <span
+                        key={i}
+                        className={`${
+                          isIncomplete
+                            ? 'bg-red-200'
+                            : 'bg-blue-200'
+                        }`}
+                        style={{color: 'transparent'}}
+                      >
+                        {part}
+                      </span>
+                    );
+                  }
+                  return <span key={i}>{part}</span>;
+                })}
+              </div>
+
+              {/* Textarea */}
+              <textarea
+                ref={textareaRef}
+                value={template}
+                onChange={e => {
+                  setTemplate(e.target.value);
+                  if (templateError) {
+                    setTemplateError('');
+                  }
+                }}
+                onScroll={handleScroll}
+                placeholder="Hello {{name}},&#10;&#10;{{long::message}}&#10;&#10;Best regards"
+                required
+                rows={12}
+                className={`relative w-full px-3 py-2 border rounded-lg font-mono text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none bg-transparent ${
+                  templateError ? 'border-red-500' : 'border-gray-300'
+                }`}
+                style={{
+                  lineHeight: '1.5',
+                  caretColor: 'black'
+                }}
+              />
+            </div>
             {templateError && (
               <p className="mt-1 text-sm text-red-600">{templateError}</p>
-            )}
-            {/* Variable preview with syntax highlighting */}
-            {template && (
-              <div className="mt-2 p-3 bg-gray-50 rounded border border-gray-200">
-                <p className="text-xs text-gray-600 mb-1 font-medium">Preview with variables highlighted:</p>
-                <div className="font-mono text-xs whitespace-pre-wrap break-words">
-                  {template.split(/(\{\{(?:(?:short|long)::)?[^}]+\}\})/).map((part, i) => {
-                    if (part.match(/\{\{(?:(?:short|long)::)?[^}]+\}\}/)) {
-                      // This is a variable - highlight it
-                      const isIncomplete = part.includes('<') && part.includes('>');
-                      return (
-                        <span
-                          key={i}
-                          className={`${
-                            isIncomplete
-                              ? 'bg-red-100 text-red-700 border border-red-300'
-                              : 'bg-blue-100 text-blue-700 border border-blue-300'
-                          } px-1 rounded`}
-                        >
-                          {part}
-                        </span>
-                      );
-                    }
-                    return <span key={i}>{part}</span>;
-                  })}
-                </div>
-              </div>
             )}
             <p className="mt-2 text-xs text-gray-500">
               Use <code className="px-1 py-0.5 bg-gray-100 rounded">{'{{name}}'}</code> for short variables,

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import type { Snippet } from '../types';
-import { parseSegments, replaceVariables, replaceVariablesForPreview } from '../utils/variableParser';
+import { parseSegments, replaceVariables } from '../utils/variableParser';
 import { InlineEditor } from './InlineEditor';
 import { Copy, Check } from 'lucide-react';
 
@@ -34,7 +34,50 @@ export function SnippetUsage({ snippet }: SnippetUsageProps) {
   };
 
   const segments = parseSegments(snippet.template, snippet.variables);
-  const preview = replaceVariablesForPreview(snippet.template, values);
+
+  // Build preview with highlighting info
+  const buildPreviewSegments = () => {
+    const parts: Array<{text: string; isVariable: boolean; filled: boolean}> = [];
+    const regex = /\{\{(?:(?:short|long)::)?([^}]+)\}\}/g;
+    let lastIndex = 0;
+    let match;
+
+    while ((match = regex.exec(snippet.template)) !== null) {
+      // Add text before variable
+      if (match.index > lastIndex) {
+        parts.push({
+          text: snippet.template.slice(lastIndex, match.index),
+          isVariable: false,
+          filled: false
+        });
+      }
+
+      // Add variable (either filled value or {{syntax}})
+      const varName = match[1].trim();
+      const value = values[varName];
+
+      if (value) {
+        parts.push({text: value, isVariable: true, filled: true});
+      } else {
+        parts.push({text: match[0], isVariable: true, filled: false});
+      }
+
+      lastIndex = regex.lastIndex;
+    }
+
+    // Add remaining text
+    if (lastIndex < snippet.template.length) {
+      parts.push({
+        text: snippet.template.slice(lastIndex),
+        isVariable: false,
+        filled: false
+      });
+    }
+
+    return parts;
+  };
+
+  const previewSegments = buildPreviewSegments();
 
   return (
     <div className="flex-1 flex flex-col h-full overflow-hidden">
@@ -73,16 +116,25 @@ export function SnippetUsage({ snippet }: SnippetUsageProps) {
         <div>
           <h3 className="text-sm font-medium text-gray-700 mb-3">Preview</h3>
           <div className="font-mono text-sm leading-relaxed whitespace-pre-wrap break-words p-6 bg-gray-100 rounded-lg border border-gray-200 text-gray-800">
-            {preview.split(/(\{\{(?:(?:short|long)::)?[^}]+\}\})/).map((part, i) => {
-              if (part.match(/\{\{(?:(?:short|long)::)?[^}]+\}\}/)) {
-                // This is an unfilled variable - highlight it
-                return (
-                  <span key={i} className="bg-yellow-100 text-yellow-800 px-1 rounded border border-yellow-300">
-                    {part}
-                  </span>
-                );
+            {previewSegments.map((segment, i) => {
+              if (segment.isVariable) {
+                if (segment.filled) {
+                  // Filled variable - highlight in green
+                  return (
+                    <span key={i} className="bg-green-100 text-green-800 px-1 rounded border border-green-300">
+                      {segment.text}
+                    </span>
+                  );
+                } else {
+                  // Unfilled variable - highlight in yellow
+                  return (
+                    <span key={i} className="bg-yellow-100 text-yellow-800 px-1 rounded border border-yellow-300">
+                      {segment.text}
+                    </span>
+                  );
+                }
               }
-              return <span key={i}>{part}</span>;
+              return <span key={i}>{segment.text}</span>;
             })}
           </div>
         </div>
