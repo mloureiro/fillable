@@ -55,7 +55,7 @@ export function replaceVariablesForPreview(
 ): string {
   return template.replace(
     /(\{\{(?:(?:short|long)::)?([^}]+)\}\})/g,
-    (match, fullMatch, name) => {
+    (fullMatch, _, name) => {
       const trimmedName = name.trim();
       const value = values[trimmedName];
       // If empty or undefined, show the raw variable syntax
