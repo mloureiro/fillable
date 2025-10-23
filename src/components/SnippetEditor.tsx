@@ -12,6 +12,7 @@ export function SnippetEditor({ snippet, onSave, onClose }: SnippetEditorProps) 
   const [name, setName] = useState('');
   const [template, setTemplate] = useState('');
   const [nameError, setNameError] = useState(false);
+  const [templateError, setTemplateError] = useState('');
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
@@ -23,14 +24,36 @@ export function SnippetEditor({ snippet, onSave, onClose }: SnippetEditorProps) 
       setTemplate('');
     }
     setNameError(false);
+    setTemplateError('');
   }, [snippet]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+
+    // Validate name
     if (!name.trim()) {
       setNameError(true);
       return;
     }
+
+    // Validate template for incomplete variables (e.g., {{<name>}} or {{long::<name>}})
+    const incompleteVarRegex = /\{\{(?:(?:short|long)::)?<[^>]*>\}\}/;
+    if (incompleteVarRegex.test(template)) {
+      setTemplateError('Please replace all <name> placeholders with actual variable names');
+      return;
+    }
+
+    // Validate that all variables have alphanumeric names
+    const variableRegex = /\{\{(?:(?:short|long)::)?([^}]+)\}\}/g;
+    const matches = [...template.matchAll(variableRegex)];
+    for (const match of matches) {
+      const varName = match[1].trim();
+      if (!/^[a-zA-Z0-9_]+$/.test(varName)) {
+        setTemplateError(`Variable "${varName}" must contain only letters, numbers, and underscores`);
+        return;
+      }
+    }
+
     if (name.trim() && template.trim()) {
       onSave(name.trim(), template.trim());
       onClose();
@@ -38,14 +61,10 @@ export function SnippetEditor({ snippet, onSave, onClose }: SnippetEditorProps) 
   };
 
   const insertVariable = (type: 'short' | 'long') => {
-    // Prompt for variable name
-    const varName = prompt(`Enter variable name (e.g., "name", "email", "message"):`);
-    if (!varName || !varName.trim()) return;
+    // Insert placeholder with <name> selected
+    const placeholder = '<name>';
+    const varSyntax = type === 'short' ? `{{${placeholder}}}` : `{{long::${placeholder}}}`;
 
-    const cleanVarName = varName.trim();
-    const varSyntax = type === 'short' ? `{{${cleanVarName}}}` : `{{long::${cleanVarName}}}`;
-
-    // Insert at cursor position
     const textarea = textareaRef.current;
     if (textarea) {
       const start = textarea.selectionStart;
@@ -53,9 +72,15 @@ export function SnippetEditor({ snippet, onSave, onClose }: SnippetEditorProps) 
       const newTemplate = template.substring(0, start) + varSyntax + template.substring(end);
       setTemplate(newTemplate);
 
-      // Set cursor position after inserted variable
+      // Clear any previous error
+      setTemplateError('');
+
+      // Select the <name> part so user can immediately type
       setTimeout(() => {
-        textarea.selectionStart = textarea.selectionEnd = start + varSyntax.length;
+        const placeholderStart = start + (type === 'short' ? 2 : 8); // Position after {{ or {{long::
+        const placeholderEnd = placeholderStart + placeholder.length;
+        textarea.selectionStart = placeholderStart;
+        textarea.selectionEnd = placeholderEnd;
         textarea.focus();
       }, 0);
     } else {
@@ -131,12 +156,22 @@ export function SnippetEditor({ snippet, onSave, onClose }: SnippetEditorProps) 
             <textarea
               ref={textareaRef}
               value={template}
-              onChange={e => setTemplate(e.target.value)}
+              onChange={e => {
+                setTemplate(e.target.value);
+                if (templateError) {
+                  setTemplateError('');
+                }
+              }}
               placeholder="Hello {{name}},&#10;&#10;{{long::message}}&#10;&#10;Best regards"
               required
               rows={12}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg font-mono text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none"
+              className={`w-full px-3 py-2 border rounded-lg font-mono text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none ${
+                templateError ? 'border-red-500' : 'border-gray-300'
+              }`}
             />
+            {templateError && (
+              <p className="mt-1 text-sm text-red-600">{templateError}</p>
+            )}
             <p className="mt-2 text-xs text-gray-500">
               Use <code className="px-1 py-0.5 bg-gray-100 rounded">{'{{name}}'}</code> for short variables,
               <code className="px-1 py-0.5 bg-gray-100 rounded ml-1">{'{{long::name}}'}</code> for long ones.
