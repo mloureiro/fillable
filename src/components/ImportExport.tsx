@@ -46,7 +46,7 @@ export function ImportExport({ snippets, onImport }: ImportExportProps) {
         title="Export all snippets"
       >
         <Download size={16} />
-        Export
+        <span className="hidden sm:inline">Export</span>
       </button>
       <button
         onClick={handleImportClick}
@@ -54,7 +54,7 @@ export function ImportExport({ snippets, onImport }: ImportExportProps) {
         title="Import snippets"
       >
         <Upload size={16} />
-        Import
+        <span className="hidden sm:inline">Import</span>
       </button>
       <input
         ref={fileInputRef}

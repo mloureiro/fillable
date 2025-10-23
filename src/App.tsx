@@ -69,14 +69,14 @@ function App() {
           onCloseMobileMenu={() => setIsMobileMenuOpen(false)}
         />
 
-        {/* Main Panel */}
+        {/* Main Panel - Full width on mobile, flex-1 on desktop */}
         {selectedSnippet ? (
           <SnippetUsage snippet={selectedSnippet} />
         ) : (
-          <div className="flex-1 flex items-center justify-center text-gray-400">
+          <div className="flex-1 flex items-center justify-center text-gray-400 px-4">
             <div className="text-center">
-              <FileText size={64} className="mx-auto mb-4 text-gray-300" />
-              <p className="text-lg">Select a snippet to get started</p>
+              <FileText size={48} className="mx-auto mb-4 text-gray-300 md:w-16 md:h-16" />
+              <p className="text-base md:text-lg">Select a snippet to get started</p>
             </div>
           </div>
         )}
