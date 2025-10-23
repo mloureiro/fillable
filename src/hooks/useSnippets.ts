@@ -1,23 +1,18 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import type { Snippet } from '../types';
 import { loadSnippets, saveSnippets } from '../utils/storage';
 import { parseVariables } from '../utils/variableParser';
 
 export function useSnippets() {
-  const [snippets, setSnippets] = useState<Snippet[]>([]);
-  const isInitialLoad = useRef(true);
+  const [snippets, setSnippets] = useState<Snippet[]>(() => {
+    // Initialize from localStorage on first render
+    return loadSnippets();
+  });
 
-  // Load on mount
+  // Save whenever snippets change
   useEffect(() => {
-    setSnippets(loadSnippets());
-    isInitialLoad.current = false;
-  }, []);
-
-  // Save whenever snippets change (but not on initial load)
-  useEffect(() => {
-    if (!isInitialLoad.current) {
-      saveSnippets(snippets);
-    }
+    saveSnippets(snippets);
+    console.log('Saved to localStorage:', snippets.length, 'snippets');
   }, [snippets]);
 
   const createSnippet = (name: string, template: string): Snippet => {
