@@ -124,13 +124,6 @@ Short variables use `display: inline-block`, long variables use `display: block;
 
 All inputs are collected in order with refs. On Tab keydown, focus moves to the next input (with wrapping).
 
-## 📚 Documentation
-
-- **[USER_GUIDE.md](USER_GUIDE.md)** - How to use the application
-- **[TESTING_GUIDE.md](TESTING_GUIDE.md)** - Complete testing scenarios
-- **[IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)** - Development plan and architecture decisions
-- **[ADVICES_FOR_FUTURE_ME.local.md](ADVICES_FOR_FUTURE_ME.local.md)** - Lessons learned from previous attempts
-
 ## 🔧 Development
 
 ### Install Dependencies
@@ -181,7 +174,3 @@ None currently! This is v3 after learning from previous attempts:
 ## 📄 License
 
 MIT
-
-## 🙏 Acknowledgments
-
-Built with attention to user feedback and learning from previous iterations. Special thanks to the user for the detailed requirements and advice document!
