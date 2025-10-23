@@ -8,7 +8,9 @@ const STORAGE_KEY = 'prompt-builder-snippets';
 export function loadSnippets(): Snippet[] {
   try {
     const data = localStorage.getItem(STORAGE_KEY);
-    return data ? JSON.parse(data) : [];
+    const snippets = data ? JSON.parse(data) : [];
+    console.log('Loaded from localStorage:', snippets.length, 'snippets', snippets);
+    return snippets;
   } catch (error) {
     console.error('Failed to load snippets:', error);
     return [];
@@ -21,6 +23,7 @@ export function loadSnippets(): Snippet[] {
 export function saveSnippets(snippets: Snippet[]): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(snippets));
+    console.log('Saved to localStorage:', snippets.length, 'snippets');
   } catch (error) {
     console.error('Failed to save snippets:', error);
   }

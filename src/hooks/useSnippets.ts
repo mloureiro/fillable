@@ -12,7 +12,6 @@ export function useSnippets() {
   // Save whenever snippets change
   useEffect(() => {
     saveSnippets(snippets);
-    console.log('Saved to localStorage:', snippets.length, 'snippets');
   }, [snippets]);
 
   const createSnippet = (name: string, template: string): Snippet => {
