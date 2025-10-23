@@ -1,6 +1,6 @@
-# Prompt Builder - User Guide
+# Fillable - User Guide
 
-## What is Prompt Builder?
+## What is Fillable?
 
 A browser-based snippet manager where snippets can contain variables that you fill in before copying the final text. Perfect for email templates, code snippets, documentation, and any text you reuse frequently with slight variations.
 

@@ -1,6 +1,6 @@
 import type { Snippet } from '../types';
 
-const STORAGE_KEY = 'prompt-builder-snippets';
+const STORAGE_KEY = 'fillable-snippets';
 
 /**
  * Load all snippets from localStorage.
@@ -39,7 +39,7 @@ export function exportSnippets(snippets: Snippet[]): void {
 
   const link = document.createElement('a');
   link.href = url;
-  link.download = `prompt-builder-snippets-${Date.now()}.json`;
+  link.download = `fillable-snippets-${Date.now()}.json`;
   link.click();
 
   URL.revokeObjectURL(url);

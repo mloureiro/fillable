@@ -1,4 +1,4 @@
-# Prompt Builder
+# Fillable
 
 A browser-based snippet manager where snippets can contain variables that users fill in before copying the final text.
 

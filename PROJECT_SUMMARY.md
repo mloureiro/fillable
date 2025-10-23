@@ -1,8 +1,8 @@
-# Project Summary - Prompt Builder v3
+# Project Summary - Fillable v3
 
 ## ✅ Status: COMPLETE
 
-The Prompt Builder application is fully implemented and ready to use!
+The Fillable application is fully implemented and ready to use!
 
 ## 🎯 All Requirements Met
 
@@ -34,7 +34,7 @@ The Prompt Builder application is fully implemented and ready to use!
 
 ### Project Structure
 ```
-prompt-builder/
+fillable/
 ├── src/
 │   ├── types/index.ts              # Type definitions
 │   ├── utils/

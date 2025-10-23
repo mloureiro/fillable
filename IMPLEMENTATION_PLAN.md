@@ -1,4 +1,4 @@
-# Implementation Plan: Prompt Builder v3
+# Implementation Plan: Fillable v3
 
 ## Critical Success Factors
 1. **INLINE EDITING** - Variables must be inline within text, not a separate form

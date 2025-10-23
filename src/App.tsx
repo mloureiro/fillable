@@ -37,7 +37,7 @@ function App() {
       <div className="bg-white border-b border-gray-200 px-6 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <FileText size={24} className="text-primary-500" />
-          <h1 className="text-lg font-semibold text-gray-900">Prompt Builder</h1>
+          <h1 className="text-lg font-semibold text-gray-900">Fillable</h1>
         </div>
         <ImportExport snippets={snippets} onImport={replaceAllSnippets} />
       </div>
