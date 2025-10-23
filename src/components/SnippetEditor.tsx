@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import type { Snippet } from '../types';
 import { X } from 'lucide-react';
 
@@ -11,6 +11,8 @@ interface SnippetEditorProps {
 export function SnippetEditor({ snippet, onSave, onClose }: SnippetEditorProps) {
   const [name, setName] = useState('');
   const [template, setTemplate] = useState('');
+  const [nameError, setNameError] = useState(false);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     if (snippet) {
@@ -20,10 +22,15 @@ export function SnippetEditor({ snippet, onSave, onClose }: SnippetEditorProps) 
       setName('');
       setTemplate('');
     }
+    setNameError(false);
   }, [snippet]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!name.trim()) {
+      setNameError(true);
+      return;
+    }
     if (name.trim() && template.trim()) {
       onSave(name.trim(), template.trim());
       onClose();
@@ -31,9 +38,30 @@ export function SnippetEditor({ snippet, onSave, onClose }: SnippetEditorProps) 
   };
 
   const insertVariable = (type: 'short' | 'long') => {
-    const varName = 'variable';
-    const varSyntax = type === 'short' ? `{{${varName}}}` : `{{long::${varName}}}`;
-    setTemplate(prev => prev + varSyntax);
+    // Prompt for variable name
+    const varName = prompt(`Enter variable name (e.g., "name", "email", "message"):`);
+    if (!varName || !varName.trim()) return;
+
+    const cleanVarName = varName.trim();
+    const varSyntax = type === 'short' ? `{{${cleanVarName}}}` : `{{long::${cleanVarName}}}`;
+
+    // Insert at cursor position
+    const textarea = textareaRef.current;
+    if (textarea) {
+      const start = textarea.selectionStart;
+      const end = textarea.selectionEnd;
+      const newTemplate = template.substring(0, start) + varSyntax + template.substring(end);
+      setTemplate(newTemplate);
+
+      // Set cursor position after inserted variable
+      setTimeout(() => {
+        textarea.selectionStart = textarea.selectionEnd = start + varSyntax.length;
+        textarea.focus();
+      }, 0);
+    } else {
+      // Fallback: append to end
+      setTemplate(prev => prev + varSyntax);
+    }
   };
 
   return (
@@ -61,11 +89,21 @@ export function SnippetEditor({ snippet, onSave, onClose }: SnippetEditorProps) 
             <input
               type="text"
               value={name}
-              onChange={e => setName(e.target.value)}
+              onChange={e => {
+                setName(e.target.value);
+                if (nameError && e.target.value.trim()) {
+                  setNameError(false);
+                }
+              }}
               placeholder="e.g., Email Template"
               required
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+              className={`w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent ${
+                nameError ? 'border-red-500' : 'border-gray-300'
+              }`}
             />
+            {nameError && (
+              <p className="mt-1 text-sm text-red-600">Snippet name is required</p>
+            )}
           </div>
 
           <div>
@@ -91,6 +129,7 @@ export function SnippetEditor({ snippet, onSave, onClose }: SnippetEditorProps) 
               </div>
             </div>
             <textarea
+              ref={textareaRef}
               value={template}
               onChange={e => setTemplate(e.target.value)}
               placeholder="Hello {{name}},&#10;&#10;{{long::message}}&#10;&#10;Best regards"
@@ -100,7 +139,9 @@ export function SnippetEditor({ snippet, onSave, onClose }: SnippetEditorProps) 
             />
             <p className="mt-2 text-xs text-gray-500">
               Use <code className="px-1 py-0.5 bg-gray-100 rounded">{'{{name}}'}</code> for short variables,
-              <code className="px-1 py-0.5 bg-gray-100 rounded ml-1">{'{{long::name}}'}</code> for long ones
+              <code className="px-1 py-0.5 bg-gray-100 rounded ml-1">{'{{long::name}}'}</code> for long ones.
+              <br />
+              <span className="text-gray-600 font-medium">Tip:</span> Using the same variable name multiple times will fill all instances with the same value.
             </p>
           </div>
         </form>

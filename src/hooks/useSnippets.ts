@@ -1,19 +1,21 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import type { Snippet } from '../types';
 import { loadSnippets, saveSnippets } from '../utils/storage';
 import { parseVariables } from '../utils/variableParser';
 
 export function useSnippets() {
   const [snippets, setSnippets] = useState<Snippet[]>([]);
+  const isInitialLoad = useRef(true);
 
   // Load on mount
   useEffect(() => {
     setSnippets(loadSnippets());
+    isInitialLoad.current = false;
   }, []);
 
-  // Save whenever snippets change
+  // Save whenever snippets change (but not on initial load)
   useEffect(() => {
-    if (snippets.length > 0 || loadSnippets().length > 0) {
+    if (!isInitialLoad.current) {
       saveSnippets(snippets);
     }
   }, [snippets]);
